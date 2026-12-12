@@ -39,7 +39,43 @@
 ### Step 12: 
   Stop
 # Program:
+#include <stdio.h>
+
+void swapv(int a, int b)
+{
+    int t;
+    t = a;
+    a = b;
+    b = t;
+
+    printf("Inside call by value: %d %d\n", a, b);
+}
+
+void swapr(int *a, int *b)
+{
+    int t;
+    t = *a;
+    *a = *b;
+    *b = t;
+}
+
+int main()
+{
+    int a = 10, b = 20;
+
+    printf("Before swapping: %d %d\n", a, b);
+
+    swapv(a, b);
+    printf("After call by value: %d %d\n", a, b);
+
+    swapr(&a, &b);
+    printf("After call by reference: %d %d", a, b);
+
+    return 0;
+}
 # Output:
+<img width="1920" height="1080" alt="Screenshot (80)" src="https://github.com/user-attachments/assets/e1e175f5-d734-4e52-ac35-04d42ce4b822" />
+
 # Result: 
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -77,7 +113,33 @@
 ### Step 10:
   Stop
 # Program:
+#include <stdio.h>
+
+int fibo(int x)
+{
+    if (x == 0 || x == 1)
+        return x;
+    else
+        return fibo(x - 1) + fibo(x - 2);
+}
+
+int main()
+{
+    int n, i;
+
+    printf("Enter number of terms: ");
+    scanf("%d", &n);
+
+    for (i = 0; i < n; i++)
+    {
+        printf("%d ", fibo(i));
+    }
+
+    return 0;
+}
 # Output:
+<img width="1920" height="1080" alt="Screenshot (81)" src="https://github.com/user-attachments/assets/639b8997-e59d-48be-901e-72ea25ec2835" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -119,7 +181,35 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 12:
   Stop
 # Program:
+#include <stdio.h>
+
+void printEvenOdd(int cur, int limit)
+{
+    if (cur > limit)
+        return;
+
+    printf("%d ", cur);
+
+    printEvenOdd(cur + 2, limit);
+}
+
+int main()
+{
+    int lowerLimit, upperLimit;
+
+    printf("Enter lower limit: ");
+    scanf("%d", &lowerLimit);
+
+    printf("Enter upper limit: ");
+    scanf("%d", &upperLimit);
+
+    printEvenOdd(lowerLimit, upperLimit);
+
+    return 0;
+}
 # Output:
+<img width="1920" height="1080" alt="Screenshot (82)" src="https://github.com/user-attachments/assets/05adff36-54fa-45ed-8ece-60e04b24a0c0" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -161,7 +251,45 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11:
   Stop
 # Program:
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    int *ptr, n, i, sum = 0;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    ptr = (int *)calloc(n, sizeof(int));
+
+    if (ptr == NULL)
+    {
+        printf("Memory allocation failed");
+        return 1;
+    }
+
+    printf("Enter elements: ");
+
+    for (i = 0; i < n; i++)
+    {
+        scanf("%d", ptr + i);
+    }
+
+    for (i = 0; i < n; i++)
+    {
+        sum = sum + *(ptr + i);
+    }
+
+    printf("Sum = %d", sum);
+
+    free(ptr);
+
+    return 0;
+}
 # Output:
+<img width="1920" height="1080" alt="Screenshot (83)" src="https://github.com/user-attachments/assets/69bde59f-23eb-4f37-bb0b-a811f53956c8" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -197,6 +325,39 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+#include <stdio.h>
+
+void displayArray(int *arr, int size);
+
+int main()
+{
+    int arr[5], i;
+
+    printf("Enter 5 integers:\n");
+
+    for(i = 0; i < 5; i++)
+    {
+        scanf("%d", &arr[i]);
+    }
+
+    displayArray(arr, 5);
+
+    return 0;
+}
+
+void displayArray(int *arr, int size)
+{
+    int i;
+
+    printf("Array elements are:\n");
+
+    for(i = 0; i < size; i++)
+    {
+        printf("%d ", *(arr + i));
+    }
+}
 # Output:
+<img width="1920" height="1080" alt="Screenshot (84)" src="https://github.com/user-attachments/assets/c6975339-69af-4fd2-aa15-04c9598dc6d0" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
